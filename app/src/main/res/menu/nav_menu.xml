@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:showIn="navigation_view">
+
+    <group
+        android:checkableBehavior="single">
+        <item
+            android:id="@+id/nav_prebuilt"
+            android:icon="@drawable/ic_desktop"
+            android:title="Computadores montados"/>
+
+
+        <item
+            android:id="@+id/nav_components"
+            android:icon="@drawable/ic_memory"
+            android:title="Peças"/>
+
+        <item
+            android:id="@+id/nav_monitors"
+            android:icon="@drawable/ic_monitor"
+            android:title="Periféricos"/>
+
+        <item
+            android:id="@+id/nav_office"
+            android:icon="@drawable/ic_chair"
+            android:title="Cadeiras, mesas e escritório"/>
+
+        <item
+            android:id="@+id/nav_cables"
+            android:icon="@drawable/ic_cable"
+            android:title="Cabos"/>
+
+        <item
+            android:id="@+id/nav_other"
+            android:icon="@drawable/ic_other_devices"
+            android:title="Outros dispositivos"/>
+
+    </group>
+</menu>
