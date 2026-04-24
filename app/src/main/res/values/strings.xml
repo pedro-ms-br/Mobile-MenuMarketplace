@@ -1,3 +1,7 @@
 <resources>
     <string name="app_name">MenuPichau</string>
+
+    <string name="nav_open">Abrindo menu</string>
+    <string name="nav_close">Fechando menu</string>
+
 </resources>
