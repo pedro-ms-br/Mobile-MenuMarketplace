@@ -3,6 +3,8 @@ package com.mobile2.exercicio3
 import android.app.Fragment
 import android.os.Bundle
 import android.view.MenuItem
+import android.widget.Toast
+import androidx.activity.addCallback
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.ActionBarDrawerToggle
 import androidx.appcompat.app.AppCompatActivity
@@ -14,9 +16,12 @@ import androidx.core.view.WindowInsetsControllerCompat
 import androidx.fragment.app.FragmentManager
 import com.google.android.material.navigation.NavigationView
 import com.mobile2.exercicio3.databinding.ActivityMainBinding
+import com.mobile2.exercicio3.fragments.CartFragment
+import com.mobile2.exercicio3.fragments.HomeFragment
+import com.mobile2.exercicio3.fragments.MenuFragment
+import com.mobile2.exercicio3.fragments.ProfileFragment
 import com.mobile2.exercicio3.fragments.navmenu.CablesFragment
 import com.mobile2.exercicio3.fragments.navmenu.ComponentsFragment
-import com.mobile2.exercicio3.fragments.navmenu.MonitorsFragment
 import com.mobile2.exercicio3.fragments.navmenu.OfficeFragment
 import com.mobile2.exercicio3.fragments.navmenu.OthersFragment
 import com.mobile2.exercicio3.fragments.navmenu.PeripheralsFragment
@@ -47,6 +52,30 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
 
         binding.navigationDrawer.setNavigationItemSelectedListener(this)
 
+        binding.bottomNavigation.setOnItemSelectedListener { item ->
+            when(item.itemId) {
+                R.id.bottom_home -> openFragment(HomeFragment())
+                R.id.bottom_cart -> openFragment(CartFragment())
+                R.id.bottom_profile -> openFragment(ProfileFragment())
+                R.id.bottom_menu-> openFragment(MenuFragment())
+            }
+            true
+        }
+
+        fragmentManager = supportFragmentManager
+        openFragment(HomeFragment())
+
+        binding.fab.setOnClickListener {
+            Toast.makeText(this, "Categorias", Toast.LENGTH_SHORT).show()
+        }
+
+        onBackPressedDispatcher.addCallback (this) {
+            if (binding.drawerLayout.isDrawerOpen(GravityCompat.START)) {
+                binding.drawerLayout.closeDrawer(GravityCompat.START)
+            } else {
+                finish()
+            }
+        }
     }
 
     override fun onNavigationItemSelected(item: MenuItem): Boolean {
@@ -65,6 +94,7 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
 
     private fun openFragment(fragment: androidx.fragment.app.Fragment) {
         val fragmentTransaction = fragmentManager.beginTransaction()
+        fragmentTransaction.replace(R.id.fragment_container, fragment)
         fragmentTransaction.commit()
     }
 }
